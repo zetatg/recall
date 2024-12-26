@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Training Game</title>
+</head>
+<body>
+  <h1>Memory Training Game</h1>
+  <p>Level: <span id="level">1</span></p>
+  <p>Score: <span id="score">0</span></p>
+  <button id="start-button" onclick="startGame()">Start Game</button>
+  <table id="grid" border="1" cellpadding="0" cellspacing="0" style="margin: 20px auto; border-collapse: collapse;"></table>
+
+  <script>
+    const gridSize = 10; // 10x10 grid
+    const grid = document.getElementById("grid");
+    const levelDisplay = document.getElementById("level");
+    const scoreDisplay = document.getElementById("score");
+    const startButton = document.getElementById("start-button");
+
+    let level = 1;
+    let score = 0;
+    let pattern = [];
+    let userPattern = [];
+    let isPlaying = false;
+
+    // Create grid
+    for (let row = 0; row < gridSize; row++) {
+      const tr = document.createElement("tr");
+      for (let col = 0; col < gridSize; col++) {
+        const td = document.createElement("td");
+        td.style.width = "40px";
+        td.style.height = "40px";
+        td.style.backgroundImage = "url('empty.png')";
+        td.style.backgroundSize = "cover";
+        td.dataset.index = row * gridSize + col;
+        td.onclick = () => handleUserClick(td);
+        tr.appendChild(td);
+      }
+      grid.appendChild(tr);
+    }
+
+    // Generate random pattern
+    function generatePattern(level) {
+      const newPattern = [];
+      for (let i = 0; i < level + 2; i++) {
+        newPattern.push(Math.floor(Math.random() * gridSize * gridSize));
+      }
+      return newPattern;
+    }
+
+    // Highlight pattern
+    function highlightPattern(pattern) {
+      pattern.forEach((index, i) => {
+        setTimeout(() => {
+          const cell = document.querySelector(`[data-index="${index}"]`);
+          cell.style.backgroundImage = "url('active.png')";
+          setTimeout(() => {
+            cell.style.backgroundImage = "url('empty.png')";
+          }, 1000);
+        }, i * 1000);
+      });
+    }
+
+    // Start the game
+    function startGame() {
+      if (isPlaying) return;
+
+      isPlaying = true;
+      userPattern = [];
+      pattern = generatePattern(level);
+
+      highlightPattern(pattern);
+      setTimeout(() => {
+        isPlaying = false;
+      }, (level + 2) * 1000);
+    }
+
+    // Handle user clicks
+    function handleUserClick(cell) {
+      if (isPlaying) return;
+
+      const index = parseInt(cell.dataset.index);
+      if (!userPattern.includes(index)) {
+        userPattern.push(index);
+        cell.style.backgroundImage = "url('selected.png')";
+      }
+
+      if (userPattern.length === pattern.length) {
+        checkPattern();
+      }
+    }
+
+    // Check the user's pattern
+    function checkPattern() {
+      const correct = pattern.every((value, index) => value === userPattern[index]);
+      if (correct) {
+        score += level * 10;
+        level++;
+        alert("Correct! Moving to the next level.");
+      } else {
+        alert("Wrong pattern! Game Over.");
+        level = 1;
+        score = 0;
+      }
+
+      levelDisplay.textContent = level;
+      scoreDisplay.textContent = score;
+
+      // Reset grid
+      [...document.querySelectorAll("td")].forEach(cell => {
+        cell.style.backgroundImage = "url('empty.png')";
+      });
+    }
+  </script>
+</body>
+</html>
