@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recall: a visual memory game</title>
+<meta name="description" content="A shape lights up on the grid. Memorise it, then tap it back. Levels get bigger and faster.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>recall</h1>
+    <button id="sound" class="icon" aria-pressed="true" title="Sound on/off">♪</button>
+  </header>
+  <p class="lead">A shape lights up for a moment. Memorise it, then tap it back. Each level is bigger and faster.</p>
+
+  <div class="modes" role="radiogroup" aria-label="Mode">
+    <button role="radio" data-mode="shape" aria-checked="true">Shape<small>any order</small></button>
+    <button role="radio" data-mode="sequence" aria-checked="false">Sequence<small>in order</small></button>
+    <button id="daily" aria-pressed="false">Daily<small id="dailyDate"></small></button>
+  </div>
+
+  <div class="hud">
+    <div><span>Level</span><b id="level">1</b></div>
+    <div><span>Score</span><b id="score">0</b></div>
+    <div><span>Lives</span><b id="lives" aria-label="3 lives">♥♥♥</b></div>
+    <div><span>Best</span><b id="best">0</b></div>
+  </div>
+
+  <div class="stage">
+    <div id="board" class="board" role="grid" aria-label="Memory grid"></div>
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h2 id="ovTitle">Ready?</h2>
+        <p id="ovText">Watch the grid, then repeat the shape. Three wrong rounds and it's over.</p>
+        <pre id="share" hidden></pre>
+        <div class="actions">
+          <button id="start" class="primary">Start</button>
+          <button id="copy" hidden>Copy result</button>
+        </div>
+        <p class="keys">Keyboard: arrows to move, Space or Enter to pick.</p>
+      </div>
+    </div>
+  </div>
+  <p id="msg" class="msg" aria-live="polite"></p>
+
+  <footer>Built from a one-evening idea in 2024. <a href="https://github.com/zetatg/recall">Source</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
